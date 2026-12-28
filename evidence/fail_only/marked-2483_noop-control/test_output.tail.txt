@@ -1,0 +1,30 @@
+        at UserContext.<anonymous> (file:///testbed/test/specs/run-spec.js:39:39)
+        at <Jasmine>
+        at process.processImmediate (node:internal/timers:483:21)
+
+3) New heading_following_list should pass
+  Message:
+    Expected: <li>foo=bar</li><li>foo2=bar2</li></ul><h3 id="level3-1">lev
+      Actual: <li>foo=bar</li><li>foo2=bar2<h3 id="level3-1">level3</h3></
+  Stack:
+        at <Jasmine>
+        at UserContext.<anonymous> (file:///testbed/test/specs/run-spec.js:39:39)
+        at <Jasmine>
+        at process.processImmediate (node:internal/timers:483:21)
+
+4) ReDOS quadratic_lists should pass
+  Message:
+    Failed: took too long: 1.113s
+  Stack:
+        at <Jasmine>
+        at UserContext.<anonymous> (file:///testbed/test/specs/run-spec.js:44:15)
+        at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+
+1598 specs, 4 failures
+Finished in 6.711 seconds
+Randomized with seed 38112 (jasmine --random=true --seed=38112)
++ SWEBENCH_TEST_EXIT_CODE=3
++ : '>>>>> End Test Output'
++ echo '>>>>> Test Exit Code: 3'
+>>>>> Test Exit Code: 3
++ rm -f test/specs/new/fences_following_list.html test/specs/new/fences_following_list.md test/specs/new/fences_with_blankline_following_list_0.html test/specs/new/fences_with_blankline_following_list_0.md test/specs/new/fences_with_blankline_following_list_1.html test/specs/new/fences_with_blankline_following_list_1.md test/specs/new/heading_following_list.html test/specs/new/heading_following_list.md

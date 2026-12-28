@@ -1,0 +1,30 @@
+marked(): headerIds and headerPrefix parameters enabled by default, but are deprecated since version 5.0.0, and will be removed in the future. To clear this warning, install  https://www.npmjs.com/package/marked-gfm-heading-id, or disable by setting `{headerIds: false}`.
+..marked(): mangle parameter is enabled by default, but is deprecated since version 5.0.0, and will be removed in the future. To clear this warning, install https://www.npmjs.com/package/marked-mangle, or disable by setting `{mangle: false}`.
+marked(): headerIds and headerPrefix parameters enabled by default, but are deprecated since version 5.0.0, and will be removed in the future. To clear this warning, install  https://www.npmjs.com/package/marked-gfm-heading-id, or disable by setting `{headerIds: false}`.
+.marked(): mangle parameter is enabled by default, but is deprecated since version 5.0.0, and will be removed in the future. To clear this warning, install https://www.npmjs.com/package/marked-mangle, or disable by setting `{mangle: false}`.
+marked(): headerIds and headerPrefix parameters enabled by default, but are deprecated since version 5.0.0, and will be removed in the future. To clear this warning, install  https://www.npmjs.com/package/marked-gfm-heading-id, or disable by setting `{headerIds: false}`.
+.marked(): mangle parameter is enabled by default, but is deprecated since version 5.0.0, and will be removed in the future. To clear this warning, install https://www.npmjs.com/package/marked-mangle, or disable by setting `{mangle: false}`.
+marked(): headerIds and headerPrefix parameters enabled by default, but are deprecated since version 5.0.0, and will be removed in the future. To clear this warning, install  https://www.npmjs.com/package/marked-gfm-heading-id, or disable by setting `{headerIds: false}`.
+.marked(): mangle parameter is enabled by default, but is deprecated since version 5.0.0, and will be removed in the future. To clear this warning, install https://www.npmjs.com/package/marked-mangle, or disable by setting `{mangle: false}`.
+marked(): headerIds and headerPrefix parameters enabled by default, but are deprecated since version 5.0.0, and will be removed in the future. To clear this warning, install  https://www.npmjs.com/package/marked-gfm-heading-id, or disable by setting `{headerIds: false}`.
+.
+
+Failures:
+1) New unicode_punctuation should pass
+  Message:
+    Expected: ic comma:</p><ul><li><p>×: あれ、<strong><code>foo</code>これ</st
+      Actual: ic comma:</p><ul><li><p>×: あれ、**<code>foo</code>これ**、それ</p><
+  Stack:
+        at <Jasmine>
+        at UserContext.<anonymous> (file:///testbed/test/specs/run-spec.js:39:39)
+        at <Jasmine>
+        at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+
+1621 specs, 1 failure
+Finished in 2.339 seconds
+Randomized with seed 22686 (jasmine --random=true --seed=22686)
++ SWEBENCH_TEST_EXIT_CODE=3
++ : '>>>>> End Test Output'
++ echo '>>>>> Test Exit Code: 3'
+>>>>> Test Exit Code: 3
++ rm -f test/specs/new/unicode_punctuation.html test/specs/new/unicode_punctuation.md

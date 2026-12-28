@@ -1,0 +1,7 @@
+diff --git a/CONTROL_NOOP.txt b/CONTROL_NOOP.txt
+new file mode 100644
+index 0000000..09efcf0
+--- /dev/null
++++ b/CONTROL_NOOP.txt
+@@ -0,0 +1 @@
++noop control: bug not fixed, test selection unchanged

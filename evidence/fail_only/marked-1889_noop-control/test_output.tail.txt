@@ -1,0 +1,30 @@
+    <li><pre><code class="language-lang3">async text 3</code></pre>
+    </li>
+    </ul>
+    ' to be '<pre><code class="language-lang1">async text 1
+    </code></pre>
+    <blockquote>
+    <pre><code class="language-lang2">async text 2
+    </code></pre>
+    </blockquote>
+    <ul>
+    <li><pre><code class="language-lang3">async text 3
+    </code></pre>
+    </li>
+    </ul>
+    '.
+        at <Jasmine>
+        at /testbed/test/unit/marked-spec.js:384:20
+        at done (/testbed/src/marked.js:64:11)
+        at /testbed/src/marked.js:91:15
+
+1556 specs, 5 failures
+Finished in 3.671 seconds
+Randomized with seed 74341 (jasmine --random=true --seed=74341)
++ SWEBENCH_TEST_EXIT_CODE=1
++ : '>>>>> End Test Output'
+>>>>> Test Exit Code: 1
++ echo '>>>>> Test Exit Code: 1'
++ git checkout c8783a3c1087c5a899ea6c1b96eb8a8e89fcd739 test/specs/new/code_compensation_indent.html test/specs/new/code_consistent_newline.html test/unit/marked-spec.js
+Updated 3 paths from e68ec4a
++ rm -f test/specs/new/whiltespace_lines.html test/specs/new/whiltespace_lines.md

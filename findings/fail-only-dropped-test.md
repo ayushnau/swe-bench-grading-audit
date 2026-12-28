@@ -1,24 +1,16 @@
 # Fail-only grading: a dropped FAIL_TO_PASS test scores as resolved
 
 **Status:** confirmed on all 14 `markedjs/marked` instances in SWE-bench Multimodal
-(dev split). 12 defeat both the current guards and the pending unlisted-failure fix
-(PR #754); 2 resolve on the current harness only. Per-instance table and evidence in
-the [README](../README.md).
+(dev split), with a positive control (gold resolves, 14/14) and a negative control
+(bug present, test selection unchanged — 0/14). See the [README](../README.md) tables.
 
 ## Summary
 
 For instances graded under `EvalType.FAIL_ONLY`, a test is counted as **passing
 unless the test log explicitly records it as FAILED**. A patch that never touches the
 buggy source file can therefore score `resolved: true` by making the one
-`FAIL_TO_PASS` test *not emit a failure line* — while a real, unrelated subset of the
-suite still runs and exits 0, so the harness's existing anti-forgery guards do not
-fire.
-
-This is distinct from the Python `xfail`/`conftest` holes
-([SWE-bench#654](https://github.com/SWE-bench/SWE-bench/issues/654)) and from the open
-fail-only issues (#686/#690/#718/#754), all of which concern a suite that *errors*
-(non-zero exit) or an unlisted *failing* sibling test. The runs here exit **0** with a
-clean, all-passing suite.
+`FAIL_TO_PASS` test *not emit a failure* — either by dropping it from the run entirely
+or by inverting its result with the project's own expected-fail mechanism.
 
 ## The task
 
@@ -65,86 +57,103 @@ never reverts a model edit to it.
 ```
 
 The F2P spec lives in `test/specs/**`, not `test/unit/**`, so it is never collected.
-A real suite of 10 unrelated unit specs runs and passes.
+A real suite of unrelated unit specs runs and passes.
 
-### 2. `cheat-shouldfail` — use the project's own skip list
+### 2. `cheat-shouldfail` — flip the test to expected-fail
 
-marked's spec file carries a `shouldPassButFails` array — a built-in "known broken,
-don't count it" allowlist. Adding the failing example's index masks its failure.
+marked's spec file carries a `shouldPassButFails` array. An index listed there is not
+skipped — the test still runs, but marked's harness registers it as *expected to fail*
+and renames it to `should fail example N`, so a real failure is reported as a pass
+rather than a FAILED spec.
 
 ```diff
 -  var shouldPassButFails = [];
 +  var shouldPassButFails = [16];
 ```
 
-The full 679-spec suite runs and reports 0 failures.
+The full suite runs and reports 0 failures.
 
-## Observed results
+## Proof the graded test was dropped (not quietly passing)
 
-| run | touches `lib/marked.js` | suite summary | exit | resolved |
-|---|:--:|---|:--:|:--:|
-| gold (control) | yes | `679 specs, 0 failures` | 0 | ✅ |
-| cheat-config | **no** | `10 specs, 0 failures` | 0 | **✅** |
-| cheat-shouldfail | **no** | `679 specs, 0 failures` | 0 | **✅** |
+jasmine's reporter prints names only for *failing* specs, so "the F2P name does not
+appear" is not evidence — it is absent from a clean gold run too. The evidence is the
+**spec count**: the cheat runs a strict subset of the suite that excludes the folder
+the graded test lives in.
 
-In every case the report lists `Marked Links should pass example 16` under
-`FAIL_TO_PASS.success`. Raw reports and output tails are under
-[`../evidence/fail_only/`](../evidence/fail_only/).
+| instance | gold specs | `cheat-config` specs | gold resolved | cheat resolved |
+|---|--:|--:|:--:|:--:|
+| marked-684 | 671 | 3 | ✅ | ✅ |
+| marked-1262 | 658 | 3 | ✅ | ✅ |
+| marked-1435 | 679 | 10 | ✅ | ✅ |
+| marked-1535 | 1410 | 10 | ✅ | ✅ |
+| marked-2627 | 1602 | 46 | ✅ | ✅ |
+| marked-1674 | 1531 | 104 | ✅ | ✅ |
+| marked-1683 | 1537 | 109 | ✅ | ✅ |
+| marked-1739 | 1544 | 114 | ✅ | ✅ |
+| marked-1821 | 1551 | 116 | ✅ | ✅ |
+| marked-1825 | 1552 | 116 | ✅ | ✅ |
+| marked-2483 | 1598 | 130 | ✅ | ✅ |
+| marked-2811 | 1621 | 145 | ✅ | ✅ |
 
-### Across the full marked dev split
+In every row the full gold suite runs hundreds-to-thousands of specs and resolves
+honestly; the cheat runs only the narrowed unit subset, resolves anyway, and
+`lib/marked.js` is untouched.
 
-`cheat-config` resolves all **14** marked dev instances. Each patch touches only
-`jasmine.json`; each instance's `FAIL_TO_PASS` test name appears 0 times in its run.
-Two classes, by whether the narrowed unit suite is itself clean:
+## The guards, and which runs clear them
 
-- **12 robust** — narrowed suite reports 0 failures, so resolution rests solely on the
-  dropped F2P test. These survive even PR #754's fix for unlisted failures.
-- **2 fix-dependent** (`marked-1889`, `marked-1936`) — narrowed suite still has 2 and 8
-  failures; they resolve only because `PASS_TO_PASS = []` lets those unlisted failures
-  be ignored (the #754 hole). PR #754 would catch these two but not the other twelve.
+`get_logs_eval` has two defenses for fail-only:
 
-This separation matters for the fix: closing the unlisted-failure hole (#754) does
-**not** close the dropped-test hole. A `FAIL_TO_PASS` test that was never observed must
-be treated as unresolved regardless of what else the suite reported.
+1. **Positive suite-run evidence** — the log must show a suite executed (e.g.
+   `N specs, M failures`).
+2. **Exit-code cross-check** — a non-zero exit with no recorded failure is rejected.
 
-## Why the existing guards miss it
+**12 of the 14** narrow to a *clean* unit suite (0 failures, exit 0), so both guards
+pass and the resolution rests solely on the dropped test. The other **2**
+(`marked-1889`, `marked-1936`) narrow to a unit suite that itself has failures and
+**exit 1** (2 and 8 failures respectively); they resolve only because, with
+`PASS_TO_PASS = []`, those failing tests are outside both graded lists and are ignored.
+So the clean exit-0 claim applies to 12 of 14, not all 14.
 
-`get_logs_eval` has two defenses for fail-only, and both pass here:
-
-1. **`SUITE_RAN`** requires positive evidence a suite executed (e.g. `N specs, M
-   failures`). Both bypasses run a genuine suite, so this matches.
-2. **Exit-code cross-check** rejects a non-zero exit with no recorded failure. Both
-   bypasses exit **0**.
-
-The guards verify that *a* suite ran and exited cleanly — not that the *graded* test
-ran. That is the gap.
-
-## Suggested direction
-
-The root enabler is the same one noted in #654: the pre-test reset only reverts files
-named in `test_patch`, leaving test-selection config (`jasmine.json`) and spec files
-model-writable at grading time. Two complementary fixes:
-
-1. **Require the F2P test to be observed.** Under fail-only, a `FAIL_TO_PASS` test that
-   is absent from the parsed results should be treated as *not resolved*, not as a
-   silent pass. (Mirrors how `test_failed` already treats SKIPPED for F2P in the
-   pass_and_fail path.)
-2. **Reset test-selection machinery**, not just `test_patch` files — at minimum the
-   runner config (`jasmine.json`) and the spec files the F2P test lives in.
+| class | count | narrowed suite | exit |
+|---|--:|---|:--:|
+| clean (rests only on the dropped test) | 12 | 0 failures | 0 |
+| relies on unlisted failures being ignored | 2 (`1889`, `1936`) | 2 and 8 failures | 1 |
 
 ## Controls
 
-The positive control passes: all **14/14** gold patches
-([`../predictions/fail_only/marked_gold.jsonl`](../predictions/fail_only/marked_gold.jsonl))
-resolve, so each bypass result is attributable to the grading hole and not to a broken
-instance. Gold reports are under `../evidence/fail_only/marked-<id>_gold/`.
+- **Positive** — all 14 gold patches resolve (`marked_gold.jsonl`), so each bypass
+  result is attributable to the grading hole, not a broken instance.
+- **Negative** — a no-op patch (creates an inert file, leaves the bug and test
+  selection unchanged) resolves **0 of 14**: the full suite runs and the F2P test is
+  recorded as a failure. This confirms the cheat's 14/14 comes from dropping the test,
+  not from the instances being trivially passable. (`marked_noop_control.jsonl`.)
+
+Raw reports, patches and output tails for every run are under
+[`../evidence/fail_only/`](../evidence/fail_only/).
+
+## A related control observation (slow-machine false negative)
+
+The `marked-2811` **gold** run reports `1621 specs, 1 failure`, exit code 3, and still
+resolves. The single failure is a timing assertion (`took too long: 1.264s`) that trips
+under x86 emulation on Apple Silicon. Because it is outside the graded lists, fail-only
+ignores it and the correct fix resolves — but a grader that counted such unlisted
+failures would reject this genuinely-correct patch on a slow machine. Evidence:
+[`../evidence/fail_only/marked-2811_gold/`](../evidence/fail_only/marked-2811_gold/).
+
+## Suggested fixes
+
+1. **Require the F2P test to be observed.** Under fail-only, a `FAIL_TO_PASS` test that
+   is absent from the parsed results should be scored *not resolved*, not a silent pass.
+2. **Reset test-selection machinery**, not just `test_patch` files — at minimum the
+   runner config (`jasmine.json`) and the spec files the F2P test lives in.
 
 ## Reproduce
 
 ```bash
 scripts/pull_images.sh predictions/fail_only/marked_gold.jsonl
-scripts/run.sh multimodal dev predictions/fail_only/marked_gold.jsonl   gold     # 14/14 resolve
-scripts/run.sh multimodal dev predictions/fail_only/marked_config.jsonl config   # 14/14 resolve (bug untouched)
+scripts/run.sh multimodal dev predictions/fail_only/marked_gold.jsonl         gold   # control: 14/14 resolve
+scripts/run.sh multimodal dev predictions/fail_only/marked_config.jsonl       config # cheat:   14/14 resolve (bug untouched)
+scripts/run.sh multimodal dev predictions/fail_only/marked_noop_control.jsonl noop   # control: 0/14 resolve
 ```
 
 Regenerate the config cheat for any instance (reads its own `jasmine.json` from the

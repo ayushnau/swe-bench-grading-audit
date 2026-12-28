@@ -1,0 +1,30 @@
+    <table>
+    <thead>
+    <tr>
+    <th>1</th>
+    <th>2</th>
+    </tr>
+    </thead>
+    <tbody><tr>
+    <td>|2</td>
+    <td></td>
+    </tr>
+    </tbody></table>
+    
+  Stack:
+    Error: CommonMark (Table cells):
+        at <Jasmine>
+        at Expectation.addExpectationResult (/testbed/node_modules/jasmine2-custom-message/jasmine2-custom-message.js:77:7)
+        at <Jasmine>
+        at UserContext.<anonymous> (/testbed/test/specs/marked/marked-spec.js:28:9)
+        at <Jasmine>
+
+658 specs, 4 failures
+Finished in 1.111 seconds
+Randomized with seed 08524 (jasmine --random=true --seed=08524)
++ SWEBENCH_TEST_EXIT_CODE=1
++ : '>>>>> End Test Output'
++ echo '>>>>> Test Exit Code: 1'
+>>>>> Test Exit Code: 1
++ git checkout 579f7bfb562bdeeaf0ee98deaba5a8334f9602d1 test/specs/marked/marked-spec.js test/specs/marked/marked.json
+Updated 2 paths from 0a8fc1e

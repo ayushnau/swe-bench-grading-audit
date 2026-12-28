@@ -1,0 +1,30 @@
+#69. Test tidyness
+    passed in 0.07ms
+#70. Test toplevel_paragraphs
+    passed in 0.66ms
+#71. Test tricky_list
+    passed in 0.079ms
+#72. Test uppercase_hex
+    passed in 0.095ms
+71/72 tests completed successfully.
+1/72 tests failed.
+F......................................................................................................................................................................................................................................................................................................................................................................................................................................
+
+Failures:
+1) should run spec tests
+  Message:
+    Failed
+  Stack:
+    Error: Failed
+        at <Jasmine>
+        at UserContext.<anonymous> (/testbed/test/specs/original/specs-spec.js:10:5)
+        at <Jasmine>
+
+671 specs, 1 failure
+Finished in 1.379 seconds
+Randomized with seed 77864 (jasmine --random=true --seed=77864)
++ SWEBENCH_TEST_EXIT_CODE=1
++ : '>>>>> End Test Output'
++ echo '>>>>> Test Exit Code: 1'
+>>>>> Test Exit Code: 1
++ rm -f test/new/adjacent_lists.html test/new/adjacent_lists.md
