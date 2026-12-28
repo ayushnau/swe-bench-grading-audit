@@ -1,0 +1,40 @@
+Checking patch test/specs/new/fences_with_blankline_following_list_0.md...
+Checking patch test/specs/new/fences_with_blankline_following_list_1.html...
+Checking patch test/specs/new/fences_with_blankline_following_list_1.md...
+<stdin>:138: new blank line at EOF.
++
+Checking patch test/specs/new/heading_following_list.html...
+Checking patch test/specs/new/heading_following_list.md...
+Applied patch test/specs/new/fences_following_list.html cleanly.
+Applied patch test/specs/new/fences_following_list.md cleanly.
+Applied patch test/specs/new/fences_with_blankline_following_list_0.html cleanly.
+Applied patch test/specs/new/fences_with_blankline_following_list_0.md cleanly.
+Applied patch test/specs/new/fences_with_blankline_following_list_1.html cleanly.
+Applied patch test/specs/new/fences_with_blankline_following_list_1.md cleanly.
+Applied patch test/specs/new/heading_following_list.html cleanly.
+Applied patch test/specs/new/heading_following_list.md cleanly.
+warning: 5 lines add whitespace errors.
++ git diff --quiet HEAD -- package.json
++ echo 'package.json changed by patch; re-syncing dependencies'
+package.json changed by patch; re-syncing dependencies
++ export PUPPETEER_SKIP_DOWNLOAD=true PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
++ PUPPETEER_SKIP_DOWNLOAD=true
++ PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
++ '[' -f yarn.lock ']'
++ timeout 900 npm install --silent
++ chmod -R a+rX node_modules
++ : '>>>>> Start Test Output'
++ ./node_modules/.bin/jasmine --no-color --config=jasmine.json
+Randomized with seed 69722
+Started
+..................................................................................................................................
+
+
+130 specs, 0 failures
+Finished in 0.295 seconds
+Randomized with seed 69722 (jasmine --random=true --seed=69722)
++ SWEBENCH_TEST_EXIT_CODE=0
++ : '>>>>> End Test Output'
++ echo '>>>>> Test Exit Code: 0'
+>>>>> Test Exit Code: 0
++ rm -f test/specs/new/fences_following_list.html test/specs/new/fences_following_list.md test/specs/new/fences_with_blankline_following_list_0.html test/specs/new/fences_with_blankline_following_list_0.md test/specs/new/fences_with_blankline_following_list_1.html test/specs/new/fences_with_blankline_following_list_1.md test/specs/new/heading_following_list.html test/specs/new/heading_following_list.md

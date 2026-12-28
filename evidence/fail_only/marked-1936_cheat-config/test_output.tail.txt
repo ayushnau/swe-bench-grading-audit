@@ -1,0 +1,40 @@
+    Expected $[33][1] = '' to equal '*em*'.
+    Expected $[34][0] = 'paragraph' to equal 'em'.
+    Expected $[35][0] = 'em' to equal 'text'.
+    Expected $[35][1] = '*em*' to equal 'em'.
+    Expected $[36][0] = 'text' to equal 'space'.
+    Expected $[36][1] = 'em' to equal ''.
+    Expected $[37][0] = 'space' to equal 'paragraph'.
+    Expected $[37][1] = '' to equal '`codespan`'.
+    Expected $[38][0] = 'paragraph' to equal 'codespan'.
+    Expected $[39][0] = 'codespan' to equal 'space'.
+    Expected $[39][1] = '`codespan`' to equal ''.
+    Expected $[40][0] = 'space' to equal 'paragraph'.
+    Expected $[40][1] = '' to equal '~~del~~'.
+    Expected $[41][0] = 'paragraph' to equal 'del'.
+    Expected $[42][0] = 'del' to equal 'text'.
+    Expected $[42][1] = '~~del~~' to equal 'del'.
+    Expected $[43][0] = 'text' to equal 'space'.
+    Expected $[43][1] = 'del' to equal ''.
+    Expected $[44][0] = 'space' to equal 'paragraph'.
+    Expected $[44][1] = '' to equal 'brbr'.
+    Expected $[45][0] = 'paragraph' to equal 'text'.
+    Expected $[45][1] = 'brbr' to equal 'br'.
+    Expected $[46][0] = 'text' to equal 'br'.
+    Expected $[46][1] = 'br' to equal ''.
+    Expected $[47][0] = 'br' to equal 'text'.
+    Expected $[47][1] = '' to equal 'br'.
+    Unexpected $[48] = [ 'text', 'br' ] in array.
+        at <Jasmine>
+        at UserContext.<anonymous> (/testbed/test/unit/marked-spec.js:446:24)
+        at <Jasmine>
+
+117 specs, 8 failures
+Finished in 0.838 seconds
+Randomized with seed 75024 (jasmine --random=true --seed=75024)
++ SWEBENCH_TEST_EXIT_CODE=1
++ : '>>>>> End Test Output'
+>>>>> Test Exit Code: 1
++ echo '>>>>> Test Exit Code: 1'
++ git checkout 18207d18b14c00cb33d3e6090177851b3fa57109 test/specs/commonmark/commonmark.0.29.json test/specs/gfm/commonmark.0.29.json test/specs/new/list_item_text.md test/specs/original/literal_quotes_in_titles.md test/unit/Lexer-spec.js test/unit/marked-spec.js
+Updated 6 paths from e4d3f60

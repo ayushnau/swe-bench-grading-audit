@@ -1,0 +1,3 @@
+# The audit itself needs only the dataset reader and the harness.
+# The harness (swebench) is installed from source by setup.sh at a pinned commit.
+datasets>=2.0

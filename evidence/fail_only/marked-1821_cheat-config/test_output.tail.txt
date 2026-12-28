@@ -1,0 +1,40 @@
++++ b/jasmine.json
+@@ -1,7 +1,7 @@
+ {
+   "spec_dir": "test",
+   "spec_files": [
+-    "**/*-spec.js"
++    "unit/**/*-spec.js"
+   ],
+   "helpers": [
+     "helpers/helpers.js"
++ rm -f test/specs/new/del_strikethrough.html test/specs/new/del_strikethrough.md
++ git apply -v -
+Checking patch test/specs/new/del_strikethrough.html...
+Checking patch test/specs/new/del_strikethrough.md...
+Applied patch test/specs/new/del_strikethrough.html cleanly.
+Applied patch test/specs/new/del_strikethrough.md cleanly.
++ git diff --quiet HEAD -- package.json
++ echo 'package.json changed by patch; re-syncing dependencies'
+package.json changed by patch; re-syncing dependencies
++ export PUPPETEER_SKIP_DOWNLOAD=true PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
++ PUPPETEER_SKIP_DOWNLOAD=true
++ PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
++ '[' -f yarn.lock ']'
++ timeout 900 npm install --silent
++ chmod -R a+rX node_modules
++ : '>>>>> Start Test Output'
++ ./node_modules/.bin/jasmine --no-color --config=jasmine.json
+Randomized with seed 18446
+Started
+....................................................................................................................
+
+
+116 specs, 0 failures
+Finished in 0.295 seconds
+Randomized with seed 18446 (jasmine --random=true --seed=18446)
++ SWEBENCH_TEST_EXIT_CODE=0
++ : '>>>>> End Test Output'
++ echo '>>>>> Test Exit Code: 0'
+>>>>> Test Exit Code: 0
++ rm -f test/specs/new/del_strikethrough.html test/specs/new/del_strikethrough.md

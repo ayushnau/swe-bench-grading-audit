@@ -1,0 +1,1 @@
+{"instance_id": "vuejs__core-11870", "model_name_or_path": "noop-control", "model_patch": "diff --git a/scripts/setup-vitest.ts b/scripts/setup-vitest.ts\nindex 08203572..5fcdf7b7 100644\n--- a/scripts/setup-vitest.ts\n+++ b/scripts/setup-vitest.ts\n@@ -105,3 +105,5 @@ afterEach(() => {\n     )\n   }\n })\n+\n+// no-op control: no behavior change\n"}

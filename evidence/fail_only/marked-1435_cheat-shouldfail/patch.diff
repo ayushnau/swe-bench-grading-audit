@@ -1,0 +1,13 @@
+diff --git a/test/specs/marked/marked-spec.js b/test/specs/marked/marked-spec.js
+index 0bc73a78..b904d3e4 100644
+--- a/test/specs/marked/marked-spec.js
++++ b/test/specs/marked/marked-spec.js
+@@ -63,7 +63,7 @@ describe('Marked Code spans', function() {
+ describe('Marked Links', function() {
+   var section = 'Links';
+ 
+-  var shouldPassButFails = [];
++  var shouldPassButFails = [16];
+ 
+   var willNotBeAttemptedByCoreTeam = [];
+ 

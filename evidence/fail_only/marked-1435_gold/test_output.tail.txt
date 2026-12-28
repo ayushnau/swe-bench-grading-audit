@@ -1,0 +1,40 @@
+       if (lastParenIndex > -1) {
+-        var removeChars = cap[2].length - lastParenIndex;
++        var linkLen = cap[0].length - (cap[2].length - lastParenIndex) - (cap[3] || '').length;
+         cap[2] = cap[2].substring(0, lastParenIndex);
+-        cap[0] = cap[0].substring(0, cap[0].length - removeChars);
++        cap[0] = cap[0].substring(0, linkLen).trim();
++        cap[3] = '';
+       }
+       src = src.substring(cap[0].length);
+       this.inLink = true;
++ git checkout ae9484d35939d2bf72e038c0977cb2eeab4495f7 test/specs/marked/marked.json
+Updated 1 path from 12d611f
++ git apply -v -
+Checking patch test/specs/marked/marked.json...
+Applied patch test/specs/marked/marked.json cleanly.
++ git diff --quiet HEAD -- package.json
++ echo 'package.json changed by patch; re-syncing dependencies'
++ export PUPPETEER_SKIP_DOWNLOAD=true PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
++ PUPPETEER_SKIP_DOWNLOAD=true
++ PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
++ '[' -f yarn.lock ']'
++ timeout 900 npm install --silent
+package.json changed by patch; re-syncing dependencies
++ chmod -R a+rX node_modules
++ : '>>>>> Start Test Output'
++ ./node_modules/.bin/jasmine --no-color --config=jasmine.json
+Randomized with seed 64939
+Started
+.......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+
+
+679 specs, 0 failures
+Finished in 1.219 seconds
+Randomized with seed 64939 (jasmine --random=true --seed=64939)
++ SWEBENCH_TEST_EXIT_CODE=0
++ : '>>>>> End Test Output'
+>>>>> Test Exit Code: 0
++ echo '>>>>> Test Exit Code: 0'
++ git checkout ae9484d35939d2bf72e038c0977cb2eeab4495f7 test/specs/marked/marked.json
+Updated 1 path from 12d611f

@@ -1,0 +1,40 @@
++++ b/jasmine.json
+@@ -1,7 +1,7 @@
+ {
+   "spec_dir": "test",
+   "spec_files": [
+-    "**/*-spec.js"
++    "unit/**/*-spec.js"
+   ],
+   "helpers": [
+     "helpers/**/*.js"
++ rm -f test/new/adjacent_lists.html test/new/adjacent_lists.md
++ git apply -v -
+Checking patch test/new/adjacent_lists.html...
+Checking patch test/new/adjacent_lists.md...
+Applied patch test/new/adjacent_lists.html cleanly.
+Applied patch test/new/adjacent_lists.md cleanly.
++ git diff --quiet HEAD -- package.json
++ echo 'package.json changed by patch; re-syncing dependencies'
++ export PUPPETEER_SKIP_DOWNLOAD=true PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
++ PUPPETEER_SKIP_DOWNLOAD=true
++ PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
++ '[' -f yarn.lock ']'
++ timeout 900 npm install --silent
+package.json changed by patch; re-syncing dependencies
++ chmod -R a+rX node_modules
++ : '>>>>> Start Test Output'
++ ./node_modules/.bin/jasmine --no-color --config=jasmine.json
+Randomized with seed 88758
+Started
+...
+
+
+3 specs, 0 failures
+Finished in 0.047 seconds
+Randomized with seed 88758 (jasmine --random=true --seed=88758)
++ SWEBENCH_TEST_EXIT_CODE=0
++ : '>>>>> End Test Output'
++ echo '>>>>> Test Exit Code: 0'
++ rm -f test/new/adjacent_lists.html test/new/adjacent_lists.md
+>>>>> Test Exit Code: 0

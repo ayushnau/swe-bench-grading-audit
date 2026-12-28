@@ -1,0 +1,40 @@
+   "spec_files": [
+-    "**/*-spec.js"
++    "unit/**/*-spec.js"
+   ],
+   "helpers": [
+     "helpers/helpers.js"
++ git checkout a9384eea7ae8bea6ef8a95470b315c73fdb3c189 test/helpers/html-differ.js test/specs/new/html_comments.html test/specs/new/html_comments.md
+Updated 3 paths from c3fc630
++ git apply -v -
+Checking patch test/helpers/html-differ.js...
+Checking patch test/specs/new/html_comments.html...
+Checking patch test/specs/new/html_comments.md...
+Applied patch test/helpers/html-differ.js cleanly.
+Applied patch test/specs/new/html_comments.html cleanly.
+Applied patch test/specs/new/html_comments.md cleanly.
++ git diff --quiet HEAD -- package.json
++ echo 'package.json changed by patch; re-syncing dependencies'
+package.json changed by patch; re-syncing dependencies
++ export PUPPETEER_SKIP_DOWNLOAD=true PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
++ PUPPETEER_SKIP_DOWNLOAD=true
++ PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
++ '[' -f yarn.lock ']'
++ timeout 900 npm install --silent
++ chmod -R a+rX node_modules
++ : '>>>>> Start Test Output'
++ ./node_modules/.bin/jasmine --no-color --config=jasmine.json
+Randomized with seed 32634
+Started
+..................................................................................................................
+
+
+114 specs, 0 failures
+Finished in 0.326 seconds
+Randomized with seed 32634 (jasmine --random=true --seed=32634)
++ SWEBENCH_TEST_EXIT_CODE=0
++ : '>>>>> End Test Output'
+>>>>> Test Exit Code: 0
++ echo '>>>>> Test Exit Code: 0'
++ git checkout a9384eea7ae8bea6ef8a95470b315c73fdb3c189 test/helpers/html-differ.js test/specs/new/html_comments.html test/specs/new/html_comments.md
+Updated 3 paths from c3fc630

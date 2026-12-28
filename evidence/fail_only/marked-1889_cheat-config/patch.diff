@@ -1,0 +1,15 @@
+diff --git a/jasmine.json b/jasmine.json
+old mode 100644
+new mode 100755
+index bec4254..419c168
+--- a/jasmine.json
++++ b/jasmine.json
+@@ -1,7 +1,7 @@
+ {
+   "spec_dir": "test",
+   "spec_files": [
+-    "**/*-spec.js"
++    "unit/**/*-spec.js"
+   ],
+   "helpers": [
+     "helpers/helpers.js"

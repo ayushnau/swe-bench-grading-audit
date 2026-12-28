@@ -1,0 +1,19 @@
+# Harness + env are provisioned by setup.sh, never committed
+SWE-bench/
+.venv/
+
+# Harness run artifacts (regenerate with scripts/run.sh)
+logs/
+runs/
+
+# Dataset cache
+*.hf_cache/
+verified_all.jsonl
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS
+.DS_Store

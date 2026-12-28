@@ -1,0 +1,40 @@
+-    "**/*-spec.js"
++    "unit/**/*-spec.js"
+   ],
+   "helpers": [
+     "helpers/helpers.js"
++ git checkout 0cd85983ce810c5f833c939cdf66b341dc2d6825 test/specs/new/list_loose_tasks.html test/specs/new/list_loose_tasks.md
+Updated 2 paths from fbf54cb
++ git apply -v -
+<stdin>:22: trailing whitespace.
+- [ ] 
+Checking patch test/specs/new/list_loose_tasks.html...
+Checking patch test/specs/new/list_loose_tasks.md...
+Applied patch test/specs/new/list_loose_tasks.html cleanly.
+Applied patch test/specs/new/list_loose_tasks.md cleanly.
+warning: 1 line adds whitespace errors.
++ git diff --quiet HEAD -- package.json
++ echo 'package.json changed by patch; re-syncing dependencies'
++ export PUPPETEER_SKIP_DOWNLOAD=true PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
++ PUPPETEER_SKIP_DOWNLOAD=true
++ PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
+package.json changed by patch; re-syncing dependencies
++ '[' -f yarn.lock ']'
++ timeout 900 npm install --silent
++ chmod -R a+rX node_modules
++ : '>>>>> Start Test Output'
++ ./node_modules/.bin/jasmine --no-color --config=jasmine.json
+Randomized with seed 13752
+Started
+........................................................................................................
+
+
+104 specs, 0 failures
+Finished in 0.204 seconds
+Randomized with seed 13752 (jasmine --random=true --seed=13752)
++ SWEBENCH_TEST_EXIT_CODE=0
++ : '>>>>> End Test Output'
++ echo '>>>>> Test Exit Code: 0'
+>>>>> Test Exit Code: 0
++ git checkout 0cd85983ce810c5f833c939cdf66b341dc2d6825 test/specs/new/list_loose_tasks.html test/specs/new/list_loose_tasks.md
+Updated 2 paths from fbf54cb

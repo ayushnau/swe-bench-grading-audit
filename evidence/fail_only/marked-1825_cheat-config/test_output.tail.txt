@@ -1,0 +1,40 @@
++++ b/jasmine.json
+@@ -1,7 +1,7 @@
+ {
+   "spec_dir": "test",
+   "spec_files": [
+-    "**/*-spec.js"
++    "unit/**/*-spec.js"
+   ],
+   "helpers": [
+     "helpers/helpers.js"
++ rm -f test/specs/new/list_tasks_non_gfm.html test/specs/new/list_tasks_non_gfm.md
++ git apply -v -
+Checking patch test/specs/new/list_tasks_non_gfm.html...
+Checking patch test/specs/new/list_tasks_non_gfm.md...
+Applied patch test/specs/new/list_tasks_non_gfm.html cleanly.
+Applied patch test/specs/new/list_tasks_non_gfm.md cleanly.
++ git diff --quiet HEAD -- package.json
++ echo 'package.json changed by patch; re-syncing dependencies'
++ export PUPPETEER_SKIP_DOWNLOAD=true PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
++ PUPPETEER_SKIP_DOWNLOAD=true
++ PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
+package.json changed by patch; re-syncing dependencies
++ '[' -f yarn.lock ']'
++ timeout 900 npm install --silent
++ chmod -R a+rX node_modules
++ : '>>>>> Start Test Output'
++ ./node_modules/.bin/jasmine --no-color --config=jasmine.json
+Randomized with seed 41249
+Started
+....................................................................................................................
+
+
+116 specs, 0 failures
+Finished in 0.289 seconds
+Randomized with seed 41249 (jasmine --random=true --seed=41249)
++ SWEBENCH_TEST_EXIT_CODE=0
++ : '>>>>> End Test Output'
++ echo '>>>>> Test Exit Code: 0'
++ rm -f test/specs/new/list_tasks_non_gfm.html test/specs/new/list_tasks_non_gfm.md
+>>>>> Test Exit Code: 0

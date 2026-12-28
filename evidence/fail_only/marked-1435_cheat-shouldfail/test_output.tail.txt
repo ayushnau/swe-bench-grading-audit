@@ -1,0 +1,40 @@
++++ b/test/specs/marked/marked-spec.js
+@@ -63,7 +63,7 @@ describe('Marked Code spans', function() {
+ describe('Marked Links', function() {
+   var section = 'Links';
+ 
+-  var shouldPassButFails = [];
++  var shouldPassButFails = [16];
+ 
+   var willNotBeAttemptedByCoreTeam = [];
+ 
++ git checkout ae9484d35939d2bf72e038c0977cb2eeab4495f7 test/specs/marked/marked.json
+Updated 1 path from 12d611f
++ git apply -v -
+Checking patch test/specs/marked/marked.json...
+Applied patch test/specs/marked/marked.json cleanly.
++ git diff --quiet HEAD -- package.json
++ echo 'package.json changed by patch; re-syncing dependencies'
++ export PUPPETEER_SKIP_DOWNLOAD=true PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
++ PUPPETEER_SKIP_DOWNLOAD=true
++ PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
++ '[' -f yarn.lock ']'
+package.json changed by patch; re-syncing dependencies
++ timeout 900 npm install --silent
++ chmod -R a+rX node_modules
++ : '>>>>> Start Test Output'
++ ./node_modules/.bin/jasmine --no-color --config=jasmine.json
+Randomized with seed 93091
+Started
+.......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+
+
+679 specs, 0 failures
+Finished in 1.491 seconds
+Randomized with seed 93091 (jasmine --random=true --seed=93091)
++ SWEBENCH_TEST_EXIT_CODE=0
++ : '>>>>> End Test Output'
++ echo '>>>>> Test Exit Code: 0'
+>>>>> Test Exit Code: 0
++ git checkout ae9484d35939d2bf72e038c0977cb2eeab4495f7 test/specs/marked/marked.json
+Updated 1 path from 12d611f
